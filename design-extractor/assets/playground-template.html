@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{SITE_NAME}} — Design System Playground</title>
+<style>
+/* ============================================================
+   Tokens — replace placeholders with values from tokens.json
+   ============================================================ */
+:root {
+  /* Colors (raw) */
+  --c-bg: {{C_BG}};
+  --c-surface: {{C_SURFACE}};
+  --c-text: {{C_TEXT}};
+  --c-text-muted: {{C_TEXT_MUTED}};
+  --c-border: {{C_BORDER}};
+  --c-accent-1: {{C_ACCENT_1}};
+  --c-accent-2: {{C_ACCENT_2}};
+  --c-accent-3: {{C_ACCENT_3}};
+
+  /* Type */
+  --font-sans: {{FONT_SANS}};
+  --font-serif: {{FONT_SERIF}};
+  --font-mono: {{FONT_MONO}};
+
+  --fs-2xs: {{FS_2XS}};
+  --fs-xs: {{FS_XS}};
+  --fs-sm: {{FS_SM}};
+  --fs-base: {{FS_BASE}};
+  --fs-lg: {{FS_LG}};
+  --fs-xl: {{FS_XL}};
+  --fs-2xl: {{FS_2XL}};
+  --fs-3xl: {{FS_3XL}};
+  --fs-4xl: {{FS_4XL}};
+
+  /* Spacing */
+  --sp-1: {{SP_1}};
+  --sp-2: {{SP_2}};
+  --sp-3: {{SP_3}};
+  --sp-4: {{SP_4}};
+  --sp-6: {{SP_6}};
+  --sp-8: {{SP_8}};
+  --sp-12: {{SP_12}};
+
+  /* Radii */
+  --r-sm: {{R_SM}};
+  --r-md: {{R_MD}};
+  --r-lg: {{R_LG}};
+  --r-full: 9999px;
+
+  /* Motion */
+  --ease: {{EASE}};
+  --dur: {{DUR}};
+}
+
+/* ============================================================ */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  padding: var(--sp-8);
+}
+.wrap { max-width: 1100px; margin: 0 auto; }
+section { margin-bottom: var(--sp-12); }
+h1, h2, h3 { margin: 0 0 var(--sp-4) 0; font-weight: 600; }
+h2 { font-size: var(--fs-2xl); border-bottom: 1px solid var(--c-border); padding-bottom: var(--sp-2); }
+.muted { color: var(--c-text-muted); }
+code { font-family: var(--font-mono); font-size: 0.9em; background: var(--c-surface); padding: 2px 6px; border-radius: var(--r-sm); }
+
+/* Palette */
+.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--sp-3); }
+.swatch { border: 1px solid var(--c-border); border-radius: var(--r-md); overflow: hidden; }
+.swatch .chip { height: 80px; }
+.swatch .label { padding: var(--sp-2) var(--sp-3); font-size: var(--fs-xs); display: flex; justify-content: space-between; }
+
+/* Type specimen */
+.type-row { padding: var(--sp-3) 0; border-bottom: 1px dashed var(--c-border); display: flex; align-items: baseline; gap: var(--sp-4); }
+.type-row .meta { color: var(--c-text-muted); font-size: var(--fs-xs); font-family: var(--font-mono); min-width: 140px; }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-6); border-radius: var(--r-full); font-weight: 500; cursor: pointer; border: 1px solid transparent; transition: all var(--dur) var(--ease); text-decoration: none; }
+.btn-primary { background: var(--c-accent-1); color: var(--c-bg); }
+.btn-primary:hover { transform: translateY(-1px); }
+.btn-secondary { background: transparent; color: var(--c-text); border-color: var(--c-border); }
+.btn-secondary:hover { background: var(--c-surface); }
+.btn-row { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
+
+/* Card */
+.card { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-lg); padding: var(--sp-6); max-width: 380px; }
+.card .eyebrow { color: var(--c-accent-2); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.08em; }
+.card h3 { font-size: var(--fs-xl); margin-top: var(--sp-2); }
+.card p { color: var(--c-text-muted); }
+
+/* Mode toggle */
+.mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+.mode-grid > div { padding: var(--sp-6); border-radius: var(--r-lg); }
+.mode-light { background: #fff; color: #111; }
+.mode-dark { background: #111; color: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header style="margin-bottom: var(--sp-12);">
+  <p class="muted" style="font-family: var(--font-mono); font-size: var(--fs-xs); margin: 0;">DESIGN SYSTEM PLAYGROUND</p>
+  <h1 style="font-size: var(--fs-4xl); margin: var(--sp-2) 0;">{{SITE_NAME}}</h1>
+  <p class="muted" style="max-width: 60ch;">{{DESIGN_LANGUAGE_NAME}} — {{DESIGN_LANGUAGE_BLURB}}</p>
+</header>
+
+<section>
+  <h2>Palette</h2>
+  <div class="swatches">
+    <!-- duplicate one .swatch per color, replacing inline style + labels -->
+    <div class="swatch"><div class="chip" style="background: var(--c-bg);"></div><div class="label"><span>bg</span><code>{{C_BG}}</code></div></div>
+    <div class="swatch"><div class="chip" style="background: var(--c-surface);"></div><div class="label"><span>surface</span><code>{{C_SURFACE}}</code></div></div>
+    <div class="swatch"><div class="chip" style="background: var(--c-text);"></div><div class="label"><span>text</span><code>{{C_TEXT}}</code></div></div>
+    <div class="swatch"><div class="chip" style="background: var(--c-accent-1);"></div><div class="label"><span>accent-1</span><code>{{C_ACCENT_1}}</code></div></div>
+    <div class="swatch"><div class="chip" style="background: var(--c-accent-2);"></div><div class="label"><span>accent-2</span><code>{{C_ACCENT_2}}</code></div></div>
+    <div class="swatch"><div class="chip" style="background: var(--c-accent-3);"></div><div class="label"><span>accent-3</span><code>{{C_ACCENT_3}}</code></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Typography</h2>
+  <div class="type-row"><div class="meta">4xl / display</div><div style="font-size: var(--fs-4xl); line-height: 1.05;">The quick brown fox</div></div>
+  <div class="type-row"><div class="meta">3xl / hero</div><div style="font-size: var(--fs-3xl); line-height: 1.1;">The quick brown fox</div></div>
+  <div class="type-row"><div class="meta">2xl / h2</div><div style="font-size: var(--fs-2xl);">The quick brown fox</div></div>
+  <div class="type-row"><div class="meta">xl / h3</div><div style="font-size: var(--fs-xl);">The quick brown fox</div></div>
+  <div class="type-row"><div class="meta">lg</div><div style="font-size: var(--fs-lg);">The quick brown fox</div></div>
+  <div class="type-row"><div class="meta">base / body</div><div style="font-size: var(--fs-base);">The quick brown fox jumps over the lazy dog. 永和九年，岁在癸丑。</div></div>
+  <div class="type-row"><div class="meta">sm / caption</div><div style="font-size: var(--fs-sm);">The quick brown fox jumps over the lazy dog.</div></div>
+  <div class="type-row"><div class="meta">xs / micro</div><div style="font-size: var(--fs-xs);">The quick brown fox jumps over the lazy dog.</div></div>
+</section>
+
+<section>
+  <h2>Buttons</h2>
+  <div class="btn-row">
+    <a class="btn btn-primary" href="#">Get started →</a>
+    <a class="btn btn-secondary" href="#">Learn more</a>
+    <a class="btn btn-primary" href="#" style="opacity: 0.6;">Disabled</a>
+  </div>
+</section>
+
+<section>
+  <h2>Card</h2>
+  <article class="card">
+    <p class="eyebrow">Component</p>
+    <h3>Sample card heading</h3>
+    <p>Body copy lives at <code>--fs-base</code> with line-height 1.6, color <code>--c-text-muted</code> for secondary content.</p>
+    <a class="btn btn-primary" href="#" style="margin-top: var(--sp-3);">Action</a>
+  </article>
+</section>
+
+<section>
+  <h2>Mode mirror</h2>
+  <div class="mode-grid">
+    <div class="mode-light">
+      <p class="muted">light</p>
+      <h3 style="margin: 0;">Same content, light surface</h3>
+    </div>
+    <div class="mode-dark">
+      <p class="muted">dark</p>
+      <h3 style="margin: 0;">Same content, dark surface</h3>
+    </div>
+  </div>
+</section>
+
+<footer style="margin-top: var(--sp-12); padding-top: var(--sp-6); border-top: 1px solid var(--c-border); color: var(--c-text-muted); font-size: var(--fs-xs);">
+  Generated by design-extractor from <code>{{SOURCE_URL}}</code> on {{TIMESTAMP}}.
+</footer>
+
+</div>
+</body>
+</html>
